@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security Revision Workbook · Year 8 · Eltham College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root { color-scheme: light; --bg:#E8F2FF; --panel:#fff; --soft:#F3F8FF; --ink:#1B2440; --muted:#56628A; --outline:#1B2440; --line:#C9D8F2; --hdr:#3B2A8C;
+  --sun:#FFC83D; --sun-soft:#FFF5D6; --mint:#16B383; --mint-soft:#DDF8EE; --berry:#E23D63; --berry-soft:#FFE3EA; --sky:#3D8BFF; --grape:#7C4DFF;
+  --display:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#121633; --panel:#1C224A; --soft:#252C5E; --ink:#F1F4FF; --muted:#AEB8E6; --outline:#06091E; --line:#36407E; --sun-soft:#3D3316; --mint-soft:#123B30; --berry-soft:#46172A; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-weight: 700; line-height: 1.45; }
+button, select, textarea, input { font-family: inherit; }
+header { background: var(--hdr); color: #fff; border-bottom: 4px solid var(--outline); padding: 14px 16px; position: sticky; top: 0; z-index: 5; }
+.hin { max-width: 860px; margin: 0 auto; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+header h1 { font: 800 1.35rem/1.1 var(--display); margin: 0; }
+header p { margin: 2px 0 0; font-size: .8rem; opacity: .9; }
+.score { display: flex; align-items: center; gap: 10px; }
+.bar { width: 150px; height: 12px; border-radius: 99px; background: rgba(0,0,0,.3); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--sun); transition: width .3s; }
+.score b { font: 700 .95rem var(--mono); }
+.hbtn { background: #3A3FA8; color: #fff; border: 2px solid #1B2440; border-radius: 10px; padding: 5px 10px; cursor: pointer; font-weight: 900; }
+main { max-width: 860px; margin: 0 auto; padding: 16px 16px 60px; display: grid; gap: 16px; }
+.card { background: var(--panel); border: 3px solid var(--outline); border-radius: 18px; box-shadow: 4px 4px 0 var(--outline); padding: 16px 18px; min-width: 0; }
+.intro { background: var(--sun-soft); }
+.intro label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+input[type=text], select, textarea { border: 2.5px solid var(--outline); border-radius: 10px; padding: 6px 10px; font-weight: 800; font-size: .95rem; background: var(--panel); color: var(--ink); max-width: 100%; }
+.shead { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+h2 { font: 800 1.25rem/1.2 var(--display); margin: 0; }
+.num { background: var(--hdr); color: #fff; border-radius: 99px; padding: 1px 10px; font: 800 .8rem var(--body); margin-right: 6px; vertical-align: middle; }
+.marks { font: 700 .82rem var(--mono); color: var(--muted); }
+.marks.done { color: var(--mint); }
+.how { color: var(--muted); font-size: .9rem; margin: 4px 0 12px; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: var(--soft); }
+.row.ok { border-color: var(--mint); background: var(--mint-soft); }
+.row.bad { border-color: var(--berry); background: var(--berry-soft); }
+.row small { grid-column: 1 / -1; font-weight: 800; }
+.row.ok small { color: var(--mint); } .row.bad small { color: var(--berry); }
+.seg { display: inline-flex; border: 2.5px solid var(--outline); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; border-right: 2.5px solid var(--outline); background: var(--panel); color: var(--ink); padding: 6px 10px; font-weight: 900; font-size: .85rem; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--sun); color: #1B2440; }
+.gaps { line-height: 2.5; font-size: 1rem; }
+.gaps select { padding: 3px 6px; }
+.gaps select.ok { border-color: var(--mint); background: var(--mint-soft); } .gaps select.bad { border-color: var(--berry); background: var(--berry-soft); }
+.order .row { grid-template-columns: auto 1fr auto; }
+.order .pos { font: 700 .9rem var(--mono); width: 1.6em; text-align: center; }
+.mv { display: inline-flex; gap: 4px; }
+.mv button { width: 34px; height: 30px; border: 2.5px solid var(--outline); border-radius: 8px; background: var(--panel); color: var(--ink); font-weight: 900; cursor: pointer; }
+.mv button:disabled { opacity: .35; cursor: default; }
+.q { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--soft); }
+.q.ok { border-color: var(--mint); background: var(--mint-soft); } .q.bad { border-color: var(--berry); background: var(--berry-soft); }
+.q p { margin: 0 0 6px; }
+.q label { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; font-weight: 700; cursor: pointer; }
+.q small { display: block; margin-top: 4px; font-weight: 800; }
+.q.ok small { color: var(--mint); } .q.bad small { color: var(--berry); }
+.acts { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.btn { border: 2.5px solid var(--outline); border-radius: 12px; padding: 8px 16px; font-weight: 900; font-size: .9rem; cursor: pointer; box-shadow: 0 3px 0 var(--outline); background: var(--mint); color: #fff; }
+.btn.soft { background: var(--soft); color: var(--ink); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline); }
+.fb { font-weight: 800; font-size: .9rem; }
+textarea { width: 100%; min-height: 130px; font-weight: 700; line-height: 1.5; }
+.model { background: var(--sun-soft); border-left: 6px solid var(--sun); border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: .92rem; }
+.tick label { display: flex; gap: 8px; padding: 3px 0; cursor: pointer; }
+.sum table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.sum td, .sum th { text-align: left; padding: 5px 8px; border-bottom: 2px solid var(--line); font-size: .92rem; }
+.sum td:last-child, .sum th:last-child { text-align: right; font-family: var(--mono); }
+.big { font: 800 2rem var(--display); }
+.tip { font-size: .86rem; color: var(--muted); }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } .order .row { grid-template-columns: auto 1fr; } .order .mv { grid-column: 1 / -1; } }
+@media print { header { position: static; } .btn, .hbtn, .acts .btn { display: none; } body { background: #fff; } .card { box-shadow: none; break-inside: avoid; } }
+.email { border: 3px solid var(--outline); border-radius: 14px; overflow: hidden; background: #fff; color: #1B2440; margin-bottom: 12px; font-weight: 600; }
+.email .eh { background: #EEF2FA; border-bottom: 2px solid var(--line); padding: 8px 12px; font-size: .88rem; }
+.email .eh b { display: inline-block; width: 80px; color: #56628A; }
+.email .eb { padding: 12px 14px; font-size: .95rem; }
+.email .logo { font: 800 1.2rem var(--display); color: #E23D63; }
+.email .fake { display: inline-block; background: #E23D63; color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 900; margin: 6px 0; }
+.email .hover { display: block; font: 600 .78rem var(--mono); color: #56628A; }
+.tag { display: inline-block; min-width: 1.6em; text-align: center; background: var(--sun); color: #1B2440; border: 2px solid #1B2440; border-radius: 99px; font: 800 .75rem var(--body); padding: 0 6px; margin-right: 4px; }
+.savebox { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.savebox a { font-weight: 900; color: var(--sky); }
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div><h1>Cyber Security Revision Workbook</h1><p>Year 8 Computing · Eltham College · cyber security, plus last week's networks</p></div>
+  <div class="score"><div class="bar" aria-hidden="true"><i id="bar"></i></div><b id="total">0 / 0</b><button class="hbtn" id="theme" type="button" title="Light / dark">☾</button></div>
+</div></header>
+<main>
+  <section class="card intro">
+    <h2>How this works</h2>
+    <p style="margin:6px 0 0">Nine short sections. The first two recap last week's <b>networks</b> lesson, and the rest cover today's lesson on <b>threats, phishing, malware and hacking</b>. There is an optional challenge at the end for anyone aiming at top marks. Answer a section, press <b>Check</b>, read the feedback, then fix anything marked wrong and check again. Your answers are saved on this computer. When you finish, press <b>Export to PDF</b> at the bottom and attach the PDF to this homework on Satchel One.</p>
+    <label>Your name <input type="text" id="name" placeholder="First name and surname" autocomplete="off"> Form <input type="text" id="form" placeholder="8X" size="5" autocomplete="off"></label>
+  </section>
+  <div id="sections" style="display:grid;gap:16px"></div>
+  <section class="card sum" id="summary">
+    <h2>Hand it in</h2>
+    <div id="sumbody"></div>
+    <div class="model" style="margin-top:12px"><b>How to hand in:</b> press <b>Export to PDF</b>. Your scores and all of your answers are turned into a PDF and saved to this device (on a Chromebook or laptop, choose where to save it; on an iPad, choose <b>Save to Files</b>). Then open this homework in <b>Satchel One</b> and <b>attach the PDF</b> to your submission.</div>
+    <div class="acts"><button class="btn" id="export" type="button">Export to PDF</button><span class="fb" id="export-msg" role="status"></span><button class="btn soft" id="reset" type="button" style="margin-left:auto">Start again</button></div>
+    <div class="savebox" id="savebox" hidden></div>
+  </section>
+</main>
+<script src="jspdf.umd.min.js"></script>
+<script>
+(() => {
+  const KEY = 'y8-cyber-workbook-v1';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let S = { name: '', form: '', ans: {}, checked: {}, score: {} };
+  try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v) S = Object.assign(S, v); } catch (e) { /* no saved work */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* carry on unsaved */ } };
+  const shuffle = (a, seed) => { a = a.slice(); let s = seed; for (let i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor(s / 233280 * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ---------- content ---------- */
+  // 1. Networks recap: key words (last week)
+  const NTERMS = [
+    ['Network', 'Two or more computers connected together so they can share data and resources.'],
+    ['LAN', 'A network that covers a small area, such as one school or one home.'],
+    ['WAN', 'A network that covers a large geographical area. The Internet is the biggest one.'],
+    ['Router', 'Joins networks together and forwards packets towards their destination. The gateway to the Internet.'],
+    ['ISP', 'A company that connects your router to the Internet.'],
+    ['Protocol', 'An agreed set of rules for how devices communicate.'],
+    ['Packet', 'A small chunk of data, labelled with addresses, that is sent across a network.'],
+    ['Firewall', 'Checks traffic entering or leaving a network and blocks anything that breaks its rules.']
+  ];
+  // 2. Networks recap: firewall and connections
+  const FW = [
+    ['An unknown computer on the Internet tries to log in to the school file server.', 'b', 'Nobody outside should reach the file server.'],
+    ['The reply from a website that a pupil asked for.', 'a', 'It answers a request that started inside the network.'],
+    ['An email attachment that is known to contain malware.', 'b', 'Known threats are blocked.'],
+    ['A teacher\'s video call to another school.', 'a', 'Normal, permitted traffic.']
+  ];
+  const FWQ = [
+    { q: 'Which threat can a firewall at the edge of the network NOT stop?', o: ['A hacker on the Internet trying to connect', 'A pupil plugging in an infected USB stick', 'Traffic from a blocked address'], c: 1, e: 'That threat starts inside the network, so it never passes through the firewall.' },
+    { q: 'Which connection is best for the link from the school to its ISP, several kilometres away?', o: ['Wi-Fi', 'Fibre optic cable', 'A USB cable'], c: 1, e: 'Fibre optic sends pulses of light that stay fast over long distances.' }
+  ];
+  // 3. Cyber key words (today)
+  const TERMS = [
+    ['Phishing', 'A fake message that pretends to be from someone you trust, to trick you into giving away details or opening malware.'],
+    ['Malware', 'Short for malicious software: any program written to damage, steal, spy on or take control of a computer.'],
+    ['Virus', 'Malware attached to a file. It runs when a person opens the file, then copies itself into other files.'],
+    ['Worm', 'Malware that copies itself across a network by itself, with no one needing to click anything.'],
+    ['Trojan', 'Malware that pretends to be a useful or trusted program, but lets an attacker in when it runs.'],
+    ['Ransomware', 'Malware that encrypts (locks) files and demands a payment to unlock them.'],
+    ['Spyware', 'Malware that secretly watches what you do, such as recording the keys you type.'],
+    ['Adware', 'Software that automatically shows, downloads or plays adverts to make money for its creator.'],
+    ['Anti-malware', 'Software that prevents, detects and removes malware by checking files against a list of known threats.'],
+    ['Hacking', 'Trying to gain access to a computer or network without permission, to steal, change or delete data.']
+  ];
+  // 4. Spot the red flags
+  const FLAGS = [
+    ['The sender\'s address: support@streambox-acc0unts.net', 'r', 'Red flag: the domain is not streambox.com, and it uses a zero instead of an "o".'],
+    ['It starts "Dear Valued Customer" instead of your name.', 'r', 'Red flag: a real company that knows you would use your name.'],
+    ['It says your account will be deleted in 24 hours.', 'r', 'Red flag: urgency and a threat make you act before you think.'],
+    ['Hovering over the button shows streambox-verify.co/login', 'r', 'Red flag: the real address is not StreamBox\'s website.'],
+    ['It asks you to type in your password to "verify" your account.', 'r', 'Red flag: real companies never ask for your password by email.'],
+    ['The spelling mistake "recieve".', 'r', 'Red flag: careless mistakes are common in scam emails.'],
+    ['It has the StreamBox logo at the top.', 'o', 'Not a red flag on its own, but not proof either: logos are easy to copy.'],
+    ['It arrived on a Tuesday morning.', 'o', 'Not a red flag: the time it arrived tells you nothing.']
+  ];
+  // 5. Name the malware
+  const MTYPES = ['Virus', 'Worm', 'Trojan', 'Ransomware', 'Spyware', 'Adware'];
+  const MAL = [
+    ['A free game download secretly lets a hacker control your laptop.', 'Trojan', 'It pretended to be something you wanted.'],
+    ['After installing a free PDF converter, pop-up adverts keep appearing.', 'Adware', 'It makes money from adverts.'],
+    ['Every file on the school server is locked and a message demands payment in Bitcoin.', 'Ransomware', 'Locking files for a ransom.'],
+    ['A hidden program records every key you type, including your passwords.', 'Spyware', 'It secretly watches what you do.'],
+    ['It spreads to 1,000 computers on a network in an hour, and nobody clicked anything.', 'Worm', 'It spread by itself.'],
+    ['You open a document attached to an email. It infects your laptop and copies itself into your other files.', 'Virus', 'It needed a person to open the file.'],
+    ['In 2017, WannaCry locked computers in NHS hospitals and demanded $300 to unlock them.', 'Ransomware', 'A real ransomware attack.'],
+    ['In 2004, Mydoom emailed copies of itself to every address it found. At its peak, about 1 in 4 emails sent was Mydoom.', 'Worm', 'It spread by itself through email.']
+  ];
+  // 6. Malware, defences and hacking quiz
+  const QUIZ = [
+    { q: 'What are the three jobs of anti-malware software?', o: ['Prevent, detect and remove malware', 'Speed up, clean and update the computer', 'Block adverts, cookies and pop-ups'], c: 0, e: 'It stops malware being installed, finds malware already there, and deletes it.' },
+    { q: 'How does anti-malware recognise malware?', o: ['It asks the user whether each file is safe', 'It checks each file against a list of known malware, called definitions', 'It deletes every file that came from the Internet'], c: 1, e: 'The definitions list must be kept up to date.' },
+    { q: 'Why is anti-malware on its own not enough?', o: ['Brand-new malware is not in the definitions yet, and it cannot stop a person being tricked', 'It only works on Tuesdays', 'It makes the computer more likely to get a virus'], c: 0, e: 'We also need updates, backups and careful users.' },
+    { q: 'What is the best defence against ransomware, and why?', o: ['A faster computer, so the files can be unlocked', 'Backups, so you can restore your files without paying', 'Paying quickly, so the price does not double'], c: 1, e: 'With a backup you do not need the criminals\' key.' },
+    { q: 'What is the difference between hacking and malware?', o: ['They are the same thing', 'Hacking is getting into a system without permission; malware is harmful software', 'Malware is legal; hacking is illegal'], c: 1, e: 'Hacking is the break-in. Malware is a tool a hacker may use or leave behind.' },
+    { q: 'Which of these is a PASSIVE attack?', o: ['Deleting files on the school server', 'Quietly reading messages sent over public Wi-Fi without changing them', 'Crashing a website'], c: 1, e: 'Passive attacks watch or listen. Active attacks change or break things.' },
+    { q: 'In the 2011 phone-hacking scandal, how did journalists get into people\'s voicemail?', o: ['Many people had never changed the default PIN, so it could be guessed', 'They used a worm', 'They bought the PINs from the phone company'], c: 0, e: 'Always change default passwords and PINs.' },
+    { q: 'Under the Computer Misuse Act 1990, which of these is illegal?', o: ['Logging in to your own account', 'Logging in to a friend\'s account with their password, without the system owner\'s permission', 'Choosing a strong password'], c: 1, e: 'Unauthorised access is a crime, even if you only look.' }
+  ];
+  // 7. Allowed or unauthorised?
+  const HACK = [
+    ['Guessing a classmate\'s password so you can read their messages.', 'u', 'Unauthorised: it is not your account.'],
+    ['Changing the settings on your own home router, using your own admin password.', 'a', 'Allowed: it is your own device and you have permission.'],
+    ['Finding a teacher\'s password on a sticky note and logging in "just to look".', 'u', 'Unauthorised: just looking is still a crime.'],
+    ['A security firm tests a company\'s website with written permission from the company.', 'a', 'Allowed: this is ethical hacking with permission.'],
+    ['Answering someone else\'s security questions to reset their password and get into their account.', 'u', 'Unauthorised: you are getting into an account that is not yours.'],
+    ['Opening files on a shared drive that your teacher gave you access to for your project.', 'a', 'Allowed: you were given permission.']
+  ];
+  // 8. Which hat?
+  const HATS = [
+    ['A bank pays her to find weaknesses in its website, and she reports everything she finds.', 'w', 'White hat: she has permission.'],
+    ['He breaks into an online shop to steal card details and sell them.', 'k', 'Black hat: breaking in for personal gain.'],
+    ['Without asking, she finds a flaw in a game\'s server. She steals nothing, but posts it online to force the company to fix it.', 'g', 'Grey hat: good intentions, but no permission, so still illegal.'],
+    ['He joins a company\'s official bug bounty programme and only tests what he is allowed to.', 'w', 'White hat: he stays inside the rules.'],
+    ['A group locks a company\'s files and demands a ransom.', 'k', 'Black hat: causing harm for money.']
+  ];
+  const EXAM = ['I identified a first threat (for example malware, a hacker, someone watching her type her password, or a mistake like plugging in an unknown USB stick).', 'I described a consequence of that threat.',
+    'I identified a second, different threat.', 'I described a consequence of that threat.'];
+  const CHAL = ['I gave a clear opinion (agree, disagree or partly agree).', 'I explained what a grey hat hacker is.', 'I gave a point that supports the statement, such as the flaw getting fixed or no data being stolen.',
+    'I gave a point against it, such as having no permission, which is illegal under the Computer Misuse Act.', 'I compared grey hat with white hat, for example a bug bounty is the legal way to do it.', 'I finished with a conclusion that answers "how far".'];
+
+  const ndefs = shuffle(NTERMS.map((t, i) => i), 5), defs = shuffle(TERMS.map((t, i) => i), 7), malOrder = MAL.map((m, i) => i);
+  const SEC = [
+    { id: 'nk', title: 'Networks recap: key words', max: 8, how: 'Last week\'s lesson. Choose the key word that matches each definition.' },
+    { id: 'fw', title: 'Networks recap: firewalls and connections', max: 6, how: 'Last week\'s lesson. Decide whether a school firewall should allow or block each one, then answer two questions.' },
+    { id: 'kw', title: 'Cyber security key words', max: 10, how: 'Choose the key word that matches each definition.' },
+    { id: 'rf', title: 'Spot the red flags', max: 8, how: 'Read the email below. For each feature, decide whether it is a red flag for phishing or not.' },
+    { id: 'mw', title: 'Name the malware', max: 8, how: 'Choose the type of malware that matches each description.' },
+    { id: 'qz', title: 'Malware, defences and hacking', max: 8, how: 'Choose one answer for each question.' },
+    { id: 'hk', title: 'Allowed or unauthorised?', max: 6, how: 'Hacking is about permission. Decide whether each action is allowed, or unauthorised access (illegal hacking).' },
+    { id: 'ht', title: 'Which hat?', max: 5, how: 'Decide whether each hacker is a white hat, grey hat or black hat.' },
+    { id: 'ex', title: 'Exam practice', max: 4, how: 'Jessica is a receptionist at a primary school. She uses the office computer and her own account to look up data about pupils. Identify two threats to the data on her computer and describe a possible consequence of each. (4 marks)' },
+    { id: 'ch', title: 'Challenge (optional)', max: 6, bonus: true, how: '"A grey hat hacker who reports the flaw they found has done nothing wrong." How far do you agree? Write a paragraph that looks at both sides. (6 marks)' }
+  ];
+  const A = id => (S.ans[id] = S.ans[id] || {});
+
+  const seg = (sec, i, opts) => `<span class="seg">${opts.map(([v, l]) => `<button type="button" data-sec="${sec}" data-i="${i}" data-v="${v}" class="${A(sec)[i] === v ? 'on' : ''}">${l}</button>`).join('')}</span>`;
+  const mark = (ok, show, good, bad) => show ? `<small>${ok ? '✓ ' + good : '✕ ' + bad}</small>` : '';
+  const mcq = (sec, list, off, show) => list.map((q, k) => { const i = off + k, a = A(sec)[i], ok = a === q.c;
+    return `<div class="q ${show ? (ok ? 'ok' : 'bad') : ''}"><p>${esc(q.q)}</p>${q.o.map((o, j) => `<label><input type="radio" name="${sec}${i}" data-sec="${sec}" data-i="${i}" value="${j}" ${a === j ? 'checked' : ''}>${esc(o)}</label>`).join('')}${show ? `<small>${ok ? '✓ Correct. ' + esc(q.e) : '✕ Not quite. Try again.'}</small>` : ''}</div>`; }).join('');
+  const choose = (sec, i, list, a) => `<select data-sec="${sec}" data-i="${i}"><option value="">choose…</option>${list.map(t => `<option ${a === t ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+  const RF = [['r', 'Red flag'], ['o', 'Not a red flag']], AB = [['a', 'Allow'], ['b', 'Block']], HK = [['a', 'Allowed'], ['u', 'Unauthorised']], HT = [['w', 'White'], ['g', 'Grey'], ['k', 'Black']];
+  const EMAIL = `<div class="email" aria-label="Example phishing email"><div class="eh"><div><b>From</b>StreamBox Support &lt;support@streambox-acc0unts.net&gt;</div><div><b>Subject</b>URGENT: Your account will be DELETED</div><div><b>Received</b>Tuesday 09:12</div></div>
+    <div class="eb"><div class="logo">StreamBox</div><p style="margin:6px 0">Dear Valued Customer,</p><p style="margin:6px 0">We have detected unusual activity. Your account will be deleted in <b>24 hours</b> unless you verify your details. To keep watching and recieve your free month, enter your email and password below.</p>
+    <span class="fake">Verify my account</span><span class="hover">hover shows: https://streambox-verify.co/login</span></div></div>`;
+
+  const BODY = {
+    nk: show => ndefs.map(i => { const a = A('nk')[i], ok = a === NTERMS[i][0];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(NTERMS[i][1])}</span>${choose('nk', i, NTERMS.map(t => t[0]).sort(), a)}${mark(ok, show, 'Correct.', 'Not quite. Read the definition again.')}</div>`; }).join(''),
+    fw: show => FW.map((r, i) => { const ok = A('fw')[i] === r[1];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(r[0])}</span>${seg('fw', i, AB)}${mark(ok, show, esc(r[2]), 'Not quite. Is this traffic the school expects and wants?')}</div>`; }).join('') + mcq('fw', FWQ, FW.length, show),
+    kw: show => defs.map(i => { const a = A('kw')[i], ok = a === TERMS[i][0];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(TERMS[i][1])}</span>${choose('kw', i, TERMS.map(t => t[0]).sort(), a)}${mark(ok, show, 'Correct.', 'Not quite. Read the definition again.')}</div>`; }).join(''),
+    rf: show => EMAIL + FLAGS.map((r, i) => { const ok = A('rf')[i] === r[1];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(r[0])}</span>${seg('rf', i, RF)}${mark(ok, show, esc(r[2]), 'Not quite. Would a real company do this? Remember SLAM: Sender, Links, Attachments, Message.')}</div>`; }).join(''),
+    mw: show => malOrder.map(i => { const a = A('mw')[i], ok = a === MAL[i][1];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(MAL[i][0])}</span>${choose('mw', i, MTYPES, a)}${mark(ok, show, esc(MAL[i][2]), 'Not quite. How does it get in, and what does it do?')}</div>`; }).join(''),
+    qz: show => mcq('qz', QUIZ, 0, show),
+    hk: show => HACK.map((r, i) => { const ok = A('hk')[i] === r[1];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(r[0])}</span>${seg('hk', i, HK)}${mark(ok, show, esc(r[2]), 'Not quite. Did the owner of the system give permission?')}</div>`; }).join(''),
+    ht: show => `<div class="model" style="margin-top:0"><b>White hat:</b> has permission. <b>Grey hat:</b> means well but has no permission. <b>Black hat:</b> breaks in for personal gain or to cause harm.</div>` + HATS.map((r, i) => { const ok = A('ht')[i] === r[1];
+      return `<div class="row ${show ? (ok ? 'ok' : 'bad') : ''}"><span>${esc(r[0])}</span>${seg('ht', i, HT)}${mark(ok, show, esc(r[2]), 'Not quite. Did they have permission? Did they gain from it?')}</div>`; }).join(''),
+    ex: show => `<textarea id="ex-text" placeholder="Write your answer here. Aim for four sentences.">${esc(A('ex').text || '')}</textarea>` +
+      (show ? `<div class="model"><b>Model answer.</b> One threat is malware, such as a virus. It could infect the computer and steal or change the pupils' records, so private data could be leaked. Another threat is someone watching Jessica type her password at the reception desk. They could then log in as her and see sensitive information about the pupils.</div>
+        <p class="how" style="margin:0 0 4px">Now mark your own answer honestly. Tick each thing you did:</p><div class="tick">${EXAM.map((t, i) => `<label><input type="checkbox" data-sec="ex" data-i="${i}" ${A('ex')[i] ? 'checked' : ''}>${esc(t)} (1)</label>`).join('')}</div>` : ''),
+    ch: show => `<textarea id="ch-text" placeholder="Write your paragraph here. Aim for six or more sentences.">${esc(A('ch').text || '')}</textarea>` +
+      (show ? `<div class="model"><b>Model answer.</b> I partly agree. A grey hat hacker means well: they do not steal anything, and reporting the flaw means it gets fixed before a black hat can use it. However, they still broke in without permission, which is a crime under the Computer Misuse Act, and the company has no way of knowing whether they looked at private data. A white hat would do the same job legally, for example through a bug bounty programme, which gives permission and sets the rules. So the grey hat has done something useful, but they have still done something wrong.</div>
+        <p class="how" style="margin:0 0 4px">Mark your own answer honestly. Tick each thing you did:</p><div class="tick">${CHAL.map((t, i) => `<label><input type="checkbox" data-sec="ch" data-i="${i}" ${A('ch')[i] ? 'checked' : ''}>${esc(t)} (1)</label>`).join('')}</div>` : '')
+  };
+  const SCORE = {
+    nk: () => NTERMS.filter((t, i) => A('nk')[i] === t[0]).length,
+    fw: () => FW.filter((r, i) => A('fw')[i] === r[1]).length + FWQ.filter((q, k) => A('fw')[FW.length + k] === q.c).length,
+    kw: () => TERMS.filter((t, i) => A('kw')[i] === t[0]).length,
+    rf: () => FLAGS.filter((r, i) => A('rf')[i] === r[1]).length,
+    mw: () => MAL.filter((r, i) => A('mw')[i] === r[1]).length,
+    qz: () => QUIZ.filter((q, i) => A('qz')[i] === q.c).length,
+    hk: () => HACK.filter((r, i) => A('hk')[i] === r[1]).length,
+    ht: () => HATS.filter((r, i) => A('ht')[i] === r[1]).length,
+    ex: () => EXAM.filter((t, i) => A('ex')[i]).length,
+    ch: () => CHAL.filter((t, i) => A('ch')[i]).length
+  };
+  const SELF = id => id === 'ex' || id === 'ch';
+  const CORE = SEC.filter(s => !s.bonus), MAX = CORE.reduce((a, s) => a + s.max, 0);
+
+  function renderSection(s) {
+    const show = !!S.checked[s.id], sc = S.score[s.id] || 0, n = SEC.indexOf(s) + 1;
+    const fb = !show ? '' : SELF(s.id) ? 'Tick the marks you earned. Your score updates as you tick.' : sc === s.max ? 'Full marks. Well done!' : `${sc} out of ${s.max}. Fix the ones marked ✕ and press Check again.`;
+    $('sec-' + s.id).innerHTML = `<div class="shead"><h2><span class="num">${s.bonus ? '★' : n}</span>${s.title}</h2><span class="marks ${show && sc === s.max ? 'done' : ''}">${show ? sc : '–'} / ${s.max}</span></div>
+      <p class="how">${esc(s.how)}</p>${BODY[s.id](show)}
+      <div class="acts"><button class="btn" type="button" data-check="${s.id}">${SELF(s.id) ? (show ? 'Model answer shown' : 'Show the model answer') : 'Check'}</button><span class="fb" role="status">${fb}</span></div>`;
+  }
+  const total = () => CORE.reduce((a, s) => a + (S.score[s.id] || 0), 0);
+  function renderTotals() {
+    const tot = total(), done = CORE.filter(s => S.checked[s.id]).length, pct = tot / MAX;
+    $('total').textContent = `${tot} / ${MAX}`; $('bar').style.width = (pct * 100) + '%';
+    $('sumbody').innerHTML = `<p style="margin:6px 0"><b>${esc(S.name || 'Name not entered')}</b> ${esc(S.form || '')} · ${new Date().toLocaleDateString('en-GB')} · ${done} of ${CORE.length} sections checked</p>
+      <table><tr><th>Section</th><th>Score</th></tr>${SEC.map((s, i) => `<tr><td>${s.bonus ? '★' : i + 1 + '.'} ${s.title}</td><td>${S.checked[s.id] ? (S.score[s.id] || 0) : '–'} / ${s.max}</td></tr>`).join('')}</table>
+      <p><span class="big">${tot} / ${MAX}</span> &nbsp; ${pct >= 0.85 ? 'Excellent: you know this topic well.' : pct >= 0.65 ? 'Good. Go back over any section below full marks.' : done < CORE.length ? 'Keep going: check every section.' : 'Revise your notes, then try the weaker sections again.'}</p>
+      <p class="tip">Finished? Export your PDF below and attach it to this homework on Satchel One. To revise further, write out from memory the key words you got wrong in sections 1 and 3.</p>`;
+  }
+  function check(id) { S.checked[id] = true; S.score[id] = SCORE[id](); save(); renderSection(SEC.find(s => s.id === id)); renderTotals(); }
+  // Changing an answer never changes a score by itself: the pupil has to press Check again (the self-marked sections are the exception).
+  const touch = id => { if (SELF(id) && S.checked[id]) S.score[id] = SCORE[id](); save(); renderTotals(); };
+
+  $('sections').innerHTML = SEC.map(s => `<section class="card" id="sec-${s.id}"></section>`).join('');
+  SEC.forEach(renderSection); renderTotals();
+  $('name').value = S.name; $('form').value = S.form;
+  $('name').addEventListener('input', e => { S.name = e.target.value; save(); renderTotals(); });
+  $('form').addEventListener('input', e => { S.form = e.target.value; save(); renderTotals(); });
+
+  const box = $('sections');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.check) return check(b.dataset.check);
+    if (b.dataset.sec) { A(b.dataset.sec)[b.dataset.i] = b.dataset.v; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); touch(b.dataset.sec); }
+  });
+  box.addEventListener('change', e => {
+    const t = e.target; if (!t.dataset.sec) return;
+    A(t.dataset.sec)[t.dataset.i] = t.type === 'radio' ? +t.value : t.type === 'checkbox' ? t.checked : t.value;
+    touch(t.dataset.sec);
+    if (SELF(t.dataset.sec)) renderSection(SEC.find(s => s.id === t.dataset.sec));
+  });
+  box.addEventListener('input', e => { if (e.target.id === 'ex-text' || e.target.id === 'ch-text') { A(e.target.id.slice(0, 2)).text = e.target.value; save(); } });
+
+  /* ---------- PDF ---------- */
+  // Builds the PDF with jsPDF (bundled with this page, so it works without other sites).
+  function buildPdf() {
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const L = 18, W = 174; let y = 20;
+    const clean = s => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '');
+    const line = (txt, size, style, gap) => { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size);
+      doc.splitTextToSize(clean(txt), W).forEach(l => { if (y > 280) { doc.addPage(); y = 20; } doc.text(l, L, y); y += size * 0.45; }); y += gap || 0; };
+    const tot = total();
+    line('Cyber Security Revision Workbook', 20, 'bold', 1);
+    line('Year 8 Computing - Eltham College', 11, 'normal', 5);
+    line(`Name: ${S.name}     Form: ${S.form || '-'}     Date: ${new Date().toLocaleDateString('en-GB')}`, 12, 'bold', 5);
+    SEC.forEach((s, i) => { const sc = S.checked[s.id] ? String(S.score[s.id] || 0) : 'not checked';
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(12); doc.text(clean(`${s.bonus ? 'Challenge (optional)' : (i + 1) + '. ' + s.title}`), L, y); doc.text(`${sc} / ${s.max}`, L + W, y, { align: 'right' });
+      doc.setDrawColor(200); doc.line(L, y + 2, L + W, y + 2); y += 8; });
+    y += 2; line(`Total: ${tot} / ${MAX}` + (S.checked.ch ? `     Challenge: ${S.score.ch || 0} / 6` : ''), 16, 'bold', 6);
+    // The pupil's own answers, question by question. Right answers are never printed, only whether each one was marked correct.
+    const head = title => { y += 2; if (y > 262) { doc.addPage(); y = 20; } line(title, 13, 'bold', 1); doc.setDrawColor(120); doc.line(L, y - 2, L + W, y - 2); y += 3; };
+    const row = (q, ans, ok, checked) => {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+      const ql = doc.splitTextToSize(clean(q), 104), al = doc.splitTextToSize(clean(ans || '(no answer)'), 46), n = Math.max(ql.length, al.length);
+      if (y + n * 4.6 > 284) { doc.addPage(); y = 20; }
+      doc.text(ql, L, y); doc.setFont('helvetica', 'bold'); doc.text(al, L + 108, y);
+      doc.setFont('helvetica', 'normal'); doc.setTextColor(checked ? (ok ? 20 : 190) : 120, checked ? (ok ? 120 : 30) : 120, checked ? (ok ? 60 : 50) : 120);
+      doc.text(checked ? (ok ? 'correct' : 'wrong') : 'not checked', L + W, y, { align: 'right' }); doc.setTextColor(0);
+      y += n * 4.6 + 1.6;
+    };
+    const opt = (list, v) => { const o = list.find(x => x[0] === v); return o ? o[1] : ''; };
+    const mc = (sec, list, off) => list.forEach((q, k) => { const a = A(sec)[off + k]; row(q.q, a === undefined ? '' : q.o[a], a === q.c, S.checked[sec]); });
+    doc.addPage(); y = 20; line('My answers', 16, 'bold', 2);
+    head('1. Networks recap: key words'); ndefs.forEach(i => row(NTERMS[i][1], A('nk')[i], A('nk')[i] === NTERMS[i][0], S.checked.nk));
+    head('2. Networks recap: firewalls and connections'); FW.forEach((r, i) => row(r[0], opt(AB, A('fw')[i]), A('fw')[i] === r[1], S.checked.fw)); mc('fw', FWQ, FW.length);
+    head('3. Cyber security key words'); defs.forEach(i => row(TERMS[i][1], A('kw')[i], A('kw')[i] === TERMS[i][0], S.checked.kw));
+    head('4. Spot the red flags'); FLAGS.forEach((r, i) => row(r[0], opt(RF, A('rf')[i]), A('rf')[i] === r[1], S.checked.rf));
+    head('5. Name the malware'); malOrder.forEach(i => row(MAL[i][0], A('mw')[i], A('mw')[i] === MAL[i][1], S.checked.mw));
+    head('6. Malware, defences and hacking'); mc('qz', QUIZ, 0);
+    head('7. Allowed or unauthorised?'); HACK.forEach((r, i) => row(r[0], opt(HK, A('hk')[i]), A('hk')[i] === r[1], S.checked.hk));
+    head('8. Which hat?'); HATS.forEach((r, i) => row(r[0], opt(HT, A('ht')[i]), A('ht')[i] === r[1], S.checked.ht));
+    [['ex', '9. Exam practice (4 marks, self-marked)', EXAM], ['ch', 'Challenge (6 marks, self-marked)', CHAL]].forEach(([id, title, marks]) => {
+      const txt = (A(id).text || '').trim(); if (!txt && id === 'ch') return;
+      head(title); line(SEC.find(s => s.id === id).how, 10, 'italic', 2); line(txt || '(no answer written)', 11, 'normal', 3);
+      if (S.checked[id]) { line('Marks the pupil gave themselves:', 10, 'bold', 1); marks.forEach((m, i) => line((A(id)[i] ? '[x] ' : '[  ] ') + m, 10, 'normal', 0.5)); } });
+    return doc;
+  }
+
+  // Saving: a Save dialog where the browser has one (Chrome, Edge, Chromebook), the share sheet on iPad/iPhone
+  // (so pupils can choose "Save to Files"), and an ordinary download everywhere else. A backup download link is always shown.
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let lastUrl = null;
+  function backupLink(blob, file, note) {
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(blob);
+    const sb = $('savebox'); sb.hidden = false;
+    sb.innerHTML = `<span class="tip">${note}</span><a href="${lastUrl}" download="${esc(file)}">Download ${esc(file)}</a><a href="${lastUrl}" target="_blank" rel="noopener">Open the PDF</a>`;
+  }
+  function download(blob, file) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  async function savePdf(blob, file) {
+    const inFrame = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+    if (!isIOS && !inFrame && typeof window.showSaveFilePicker === 'function') {
+      try {
+        const h = await window.showSaveFilePicker({ suggestedName: file, types: [{ description: 'PDF document', accept: { 'application/pdf': ['.pdf'] } }] });
+        const w = await h.createWritable(); await w.write(blob); await w.close();
+        return 'saved';
+      } catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; /* otherwise fall back to a download */ }
+    }
+    if (isIOS && navigator.canShare) {
+      const f = new File([blob], file, { type: 'application/pdf' });
+      if (navigator.canShare({ files: [f] })) {
+        try { await navigator.share({ files: [f], title: file }); return 'shared'; } catch (e) { if (e && e.name === 'AbortError') return 'cancelled'; }
+      }
+    }
+    download(blob, file);
+    return 'downloaded';
+  }
+  $('export').addEventListener('click', async () => {
+    const msg = $('export-msg');
+    if (!S.name.trim()) { msg.textContent = 'Type your name at the top first.'; $('name').focus(); return; }
+    if (!window.jspdf) { msg.textContent = 'The PDF tool did not load. Reload the page and try again.'; return; }
+    msg.textContent = 'Making your PDF…';
+    let blob;
+    try { blob = buildPdf().output('blob'); } catch (e) { msg.textContent = 'Something went wrong making the PDF. Reload the page and try again.'; return; }
+    const file = 'Cyber_Revision_' + (S.name.trim().replace(/[^A-Za-z0-9]+/g, '_') || 'workbook') + '.pdf';
+    const how = await savePdf(blob, file);
+    if (how === 'cancelled') { msg.textContent = 'Not saved. Press Export to PDF to try again.'; backupLink(blob, file, 'Or use this link:'); return; }
+    msg.textContent = how === 'saved' ? `Saved ${file}. Now attach it to this homework on Satchel One.` : how === 'shared' ? `Done. Attach ${file} to this homework on Satchel One.` : `${file} has been downloaded. Now attach it to this homework on Satchel One.`;
+    backupLink(blob, file, 'Can\'t find it?');
+  });
+  $('reset').addEventListener('click', () => { if (!confirm('Clear all your answers and start again?')) return; try { localStorage.removeItem(KEY); } catch (e) { /* nothing saved */ } location.reload(); });
+  $('theme').addEventListener('click', () => { document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; });
+  window.__wb = { buildPdf, SEC, SCORE };
+})();
+</script>
+</body>
+</html>
